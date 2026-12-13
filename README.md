@@ -10,7 +10,7 @@ Type a city (or share your location), say how many hours you spent outside, and 
 
 ## What you get
 
-- Live PM2.5 and US AQI for almost any city
+- Current PM2.5 and US AQI for almost any city, from a forecast model rather than a sensor on your street
 - Your exposure in cigars, with cigarettes alongside to keep us honest
 - Up to seven cigars in the box, the last one smoked down to the right fraction. If you need an eighth, close this tab and close your windows.
 - No sign-up, no API keys, no cigars actually harmed
@@ -65,7 +65,7 @@ The site has no server, accounts or analytics of its own. Your browser talks dir
 
 ## Credits
 
-Inspired by incredible work at the [ciggie index](https://cig-index.vercel.app/), which had the idea first and deserve the credit. Visit their site and show them some love. Air data by [Open-Meteo](https://open-meteo.com/).
+Inspired by incredible work at the [ciggie index](https://cig-index.vercel.app/), which had the idea first and deserve the credit. Visit their site and show them some love. Air data by [Open-Meteo](https://open-meteo.com/), using CAMS ENSEMBLE data from the [Copernicus Atmosphere Monitoring Service](https://atmosphere.copernicus.eu/).
 
 ## License
 
