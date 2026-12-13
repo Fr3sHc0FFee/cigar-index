@@ -4,16 +4,18 @@ const MAX_CIGARS = 7;
 
 const GEOCODE = 'https://geocoding-api.open-meteo.com/v1/search';
 const AIR = 'https://air-quality-api.open-meteo.com/v1/air-quality';
-const REVERSE = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
+const REVERSE = 'https://api-bdc.io/data/reverse-geocode-client';
 const NETWORK_MSG = 'Network problem. Check your connection and try again.';
 const NO_CITY_MSG = 'No city found by that name. Try just the city, or pick one from the list.';
 
 // Berkeley Earth: 22 µg/m³ of PM2.5 for 24 h ≈ 1 cigarette.
 const cigsFrom = (pm25, hours) => pm25 / 22 * (hours / 24);
 const cigarsFrom = (pm25, hours) => cigsFrom(pm25, hours) / CIGARS_TO_CIGS;
+const round = n => Math.round(n * 100) / 100; // ~1 km: enough for city air data, less precise location shared
 // One entry per cigar drawn: 1 is whole, less than 1 is the partial last one.
 const fills = n => Array.from({ length: Math.min(MAX_CIGARS, Math.ceil(n)) }, (_, i) => Math.min(1, n - i));
 
+console.assert(round(40.71284) === 40.71, '2-decimal rounding');
 console.assert(cigsFrom(22, 24) === 1, 'one cigarette at 22 µg/m³ for 24 h');
 console.assert(cigsFrom(22, 12) === 0.5, 'half the hours, half the cigarette');
 console.assert(cigarsFrom(440, 24) === 1, '20 cigarettes make one cigar');
@@ -117,7 +119,9 @@ $('form').addEventListener('submit', e => {
 });
 
 $('geo').addEventListener('click', () => run(async () => {
-  const { coords: { latitude, longitude } } = await currentPosition();
+  const { coords } = await currentPosition();
+  const latitude = round(coords.latitude);
+  const longitude = round(coords.longitude);
   // Only the label depends on this call, so a failure here still shows the air result.
   const r = await getJSON(REVERSE, { latitude, longitude, localityLanguage: 'en' }).catch(() => ({}));
   const label = [r.city || r.locality, r.principalSubdivision, r.countryName].filter(Boolean).join(', ');
