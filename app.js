@@ -131,7 +131,8 @@ $('geo').addEventListener('click', () => run(async () => {
 $('loc').addEventListener('input', () => {
   pick = null;
   closeDropdown();
-  if (document.body.dataset.state === 'error') setState('idle');
+  runId++; // cancels a running lookup, so its result can't overwrite what is being typed
+  setState('idle');
   const name = $('loc').value.trim();
   if (name.length < 2) return;
   const id = searchId;
