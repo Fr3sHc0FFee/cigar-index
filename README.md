@@ -65,4 +65,4 @@ The site has no server, accounts or analytics of its own. Your browser talks dir
 
 ## Credits
 
-Inspired by [ciggie index](https://cig-index.vercel.app/), which had the idea first, in a smaller size. Air data by [Open-Meteo](https://open-meteo.com/).
+Inspired by incredible work at the [ciggie index](https://cig-index.vercel.app/), which had the idea first and deserve the credit. Visit their site and show them some love. Air data by [Open-Meteo](https://open-meteo.com/).
