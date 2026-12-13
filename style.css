@@ -1,0 +1,654 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  --bg-maduro: #160c07;
+  --bg-parlor: #24130b;
+  --cedar-light: #c88049;
+  --cedar-mid: #965327;
+  --cedar-dark: #542a10;
+  --walnut-rim: #33180b;
+  --cream-paper: #f4ebd8;
+  --cream-input: #fbf6eb;
+  --cream-border: #c4ab82;
+  --ink-dark: #1f1109;
+  --ink-muted: #523625;
+  --ink-light: #f4ebd8;
+  --ink-light-muted: #d6c3a3;
+  --accent: #8f1d1d;
+  --accent-hover: #731515;
+  --brass-light: #e0b96a;
+  --brass-mid: #b38332;
+  --brass-dark: #6b4914;
+  --link-gold: #ecc984;
+  --font-display: 'Cinzel', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-maduro);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 18%, rgba(196, 128, 70, 0.16) 0%, transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(10, 5, 2, 0.85) 0%, transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 1rem 1.75rem;
+  gap: 1.1rem;
+  overflow-x: hidden;
+}
+
+header,
+main,
+footer,
+body > #box,
+body > #form,
+body > #result {
+  width: 100%;
+  max-width: 440px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+main > #box,
+main > #form,
+main > #result {
+  width: 100%;
+}
+
+/* Header */
+header {
+  text-align: center;
+}
+
+header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin: 0 0 0.25rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+header p {
+  margin: 0;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-light-muted);
+}
+
+/* 3D Cedar Humidor (#box) */
+#box {
+  position: relative;
+  width: 100%;
+  max-width: 352px;
+  height: clamp(188px, 50vw, 216px);
+  margin: 0.35rem auto 1rem;
+  padding: 13px;
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, #4b2410 0%, #2d1408 55%, #1d0c05 100%);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 4px var(--cedar-mid),
+    inset 0 0 0 7px var(--walnut-rim),
+    0 10px 0 #361a0c,
+    0 13px 0 #200e06,
+    0 22px 34px rgba(0, 0, 0, 0.72);
+  transition: margin-top 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#box.open {
+  margin-top: clamp(112px, 28vw, 128px);
+}
+
+/* Outer Lid (#box::before) */
+#box::before {
+  content: 'HUMIDOR  •  RESERVA';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.8rem, 3vw, 0.95rem);
+  letter-spacing: 0.16em;
+  color: rgba(244, 235, 216, 0.88);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+  background:
+    /* Brass front clasp at bottom center */
+    linear-gradient(180deg, var(--brass-light) 0%, var(--brass-mid) 55%, var(--brass-dark) 100%) center bottom 6px / 44px 10px no-repeat,
+    /* Brass hinges at top */
+    linear-gradient(180deg, var(--brass-light), var(--brass-dark)) left 24px top 0 / 24px 5px no-repeat,
+    linear-gradient(180deg, var(--brass-light), var(--brass-dark)) right 24px top 0 / 24px 5px no-repeat,
+    /* Engraved nameplate plaque */
+    linear-gradient(180deg, rgba(22, 11, 6, 0.86), rgba(38, 19, 10, 0.92)) center / 66% 42px no-repeat,
+    /* Fine brass inlay border */
+    linear-gradient(90deg, rgba(224, 185, 106, 0.45), rgba(224, 185, 106, 0.45)) center top 14px / calc(100% - 28px) 1px no-repeat,
+    linear-gradient(90deg, rgba(224, 185, 106, 0.45), rgba(224, 185, 106, 0.45)) center bottom 14px / calc(100% - 28px) 1px no-repeat,
+    /* Cedar burl grain */
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.12) 0px,
+      rgba(0, 0, 0, 0.12) 3px,
+      transparent 3px,
+      transparent 13px
+    ),
+    radial-gradient(ellipse at 30% 25%, rgba(212, 146, 86, 0.28) 0%, transparent 60%),
+    linear-gradient(155deg, #8e4c24 0%, #643215 48%, #3e1d0b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 178, 0.28),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(224, 185, 106, 0.25),
+    0 4px 10px rgba(0, 0, 0, 0.45);
+  transform-origin: top center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  opacity: 1;
+  transform: perspective(1450px) rotateX(0deg);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.08s ease 0.2s;
+}
+
+/* Inner Cedar Lid Lining (#box::after) */
+#box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border-radius: 10px;
+  background:
+    /* Symmetrical antique brass center emblem */
+    radial-gradient(circle at 50% 50%, rgba(224, 185, 106, 0.48) 0 4px, transparent 5px),
+    radial-gradient(circle at 50% 50%, transparent 0 11px, rgba(224, 185, 106, 0.38) 11px 12.5px, transparent 13.5px),
+    /* Inner cedar frame */
+    linear-gradient(90deg, rgba(56, 26, 11, 0.45), rgba(56, 26, 11, 0.45)) center top 14px / calc(100% - 28px) 1px no-repeat,
+    linear-gradient(90deg, rgba(56, 26, 11, 0.45), rgba(56, 26, 11, 0.45)) center bottom 14px / calc(100% - 28px) 1px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      rgba(66, 30, 12, 0.14) 0px,
+      rgba(66, 30, 12, 0.14) 4px,
+      transparent 4px,
+      transparent 16px
+    ),
+    linear-gradient(180deg, #b8713d 0%, #9b592c 60%, #7d431e 100%);
+  box-shadow:
+    inset 0 0 0 8px #502711,
+    inset 0 6px 14px rgba(0, 0, 0, 0.4),
+    0 -6px 18px rgba(0, 0, 0, 0.45);
+  transform-origin: top center;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  opacity: 0;
+  transform: perspective(1450px) rotateX(0deg) rotateY(180deg);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.08s ease 0.12s;
+}
+
+#box.open::before {
+  opacity: 0;
+  transform: perspective(1450px) rotateX(120deg);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.08s ease 0.18s;
+}
+
+#box.open::after {
+  z-index: 11;
+  opacity: 1;
+  transform: perspective(1450px) rotateX(120deg) rotateY(180deg);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.08s ease 0.18s;
+}
+
+/* Loading Pulse on Closed Humidor */
+@keyframes humidor-pulse {
+  0%,
+  100% {
+    box-shadow:
+      inset 0 4px 12px rgba(0, 0, 0, 0.78),
+      inset 0 0 0 4px var(--cedar-mid),
+      inset 0 0 0 7px var(--walnut-rim),
+      0 10px 0 #361a0c,
+      0 13px 0 #200e06,
+      0 22px 34px rgba(0, 0, 0, 0.72),
+      0 0 0 0 rgba(224, 185, 106, 0.15);
+  }
+  50% {
+    box-shadow:
+      inset 0 4px 12px rgba(0, 0, 0, 0.78),
+      inset 0 0 0 4px var(--cedar-mid),
+      inset 0 0 0 7px var(--walnut-rim),
+      0 10px 0 #361a0c,
+      0 13px 0 #200e06,
+      0 22px 38px rgba(0, 0, 0, 0.8),
+      0 0 28px 4px rgba(224, 185, 106, 0.32);
+  }
+}
+
+body[data-state='loading'] #box {
+  animation: humidor-pulse 1.7s ease-in-out infinite;
+}
+
+/* Cigar Tray (#cigars) */
+#cigars {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(6px, 2.2vw, 12px);
+  padding: 12px 10px 10px;
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 200, 150, 0.03) 0px,
+      rgba(255, 200, 150, 0.03) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(180deg, #1a0d07 0%, #2c160b 65%, #371c0e 100%);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.78);
+  opacity: 0;
+  transition: opacity 0.3s ease 0.18s;
+}
+
+#box.open #cigars {
+  opacity: 1;
+}
+
+/* Individual Cigar (.cigar) */
+.cigar {
+  position: relative;
+  width: clamp(22px, 6.2vw, 30px);
+  height: 100%;
+  flex: 0 0 auto;
+  border-radius: 3px 3px 11px 11px;
+  background:
+    repeating-linear-gradient(
+      112deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1.5px,
+      transparent 1.5px,
+      transparent 11px
+    ),
+    linear-gradient(
+      90deg,
+      #271107 0%,
+      #5d3017 24%,
+      #8b4e2a 42%,
+      #6f391b 68%,
+      #3b1b0b 92%,
+      #220e05 100%
+    );
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.7),
+    inset 0 -5px 8px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* Original Geometric Cigar Band */
+.cigar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  height: min(22px, 34%);
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      var(--cream-paper) 0 2.5px,
+      var(--brass-light) 2.5px 5px,
+      transparent 5.5px
+    ),
+    linear-gradient(180deg, #a62525 0%, var(--accent) 55%, #661313 100%);
+  border-top: 2px solid var(--brass-light);
+  border-bottom: 2px solid var(--brass-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Clean Cut Foot for Whole Cigars */
+.cigar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #241006, #5a3017 48%, #241006);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+}
+
+/* Smoked Partial Cigar (.cigar.partial) */
+.cigar.partial {
+  height: clamp(16px, calc(var(--fill, 1) * 100%), 100%);
+}
+
+/* Ash Tip + Subtle Ember Edge */
+.cigar.partial::after {
+  height: min(14px, 42%);
+  border-bottom: none;
+  background:
+    radial-gradient(circle at 28% 34%, #e2dcd2 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 72% 28%, #b3aba0 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 52%, #7e776d 0 3px, transparent 4.5px),
+    linear-gradient(
+      180deg,
+      #c6bfb4 0%,
+      #968f84 42%,
+      #5c554e 70%,
+      #221109 84%,
+      #b5451d 94%,
+      transparent 100%
+    );
+  box-shadow: inset 0 -2px 4px rgba(224, 86, 36, 0.72);
+}
+
+/* Cream Paper Card for #form and #result */
+#form,
+#result {
+  background: var(--cream-paper);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 70%);
+  color: var(--ink-dark);
+  border: 1px solid var(--cream-border);
+  outline: 1px solid rgba(244, 235, 216, 0.14);
+  outline-offset: 4px;
+  border-radius: 8px;
+  padding: 1.15rem 1.15rem 1.25rem;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.52);
+}
+
+#form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#form label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+#loc,
+#hrs {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-dark);
+  background: var(--cream-input);
+  border: 1.5px solid #bda47c;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#loc:focus-visible,
+#hrs:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+/* Autocomplete Dropdown (#dropdown & button.opt) */
+#dropdown {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--cream-input);
+  border: 1.5px solid #bda47c;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(31, 17, 9, 0.16);
+}
+
+#dropdown .opt {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  line-height: 1.35;
+  color: var(--ink-dark);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #e4d6bb;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#dropdown .opt:last-child {
+  border-bottom: none;
+}
+
+#dropdown .opt:hover {
+  background: #ede0c5;
+  color: var(--accent);
+}
+
+#dropdown .opt:focus-visible {
+  outline: none;
+  background: #ede0c5;
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3.5px 0 0 var(--accent);
+}
+
+/* Buttons */
+#go,
+#geo,
+#reset {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+}
+
+#go {
+  background: var(--accent);
+  color: var(--cream-paper);
+  border: 1.5px solid #6b1313;
+}
+
+#go:hover {
+  background: var(--accent-hover);
+}
+
+#geo,
+#reset {
+  background: transparent;
+  color: var(--ink-dark);
+  border: 1.5px solid #8c6f4d;
+}
+
+#geo:hover,
+#reset:hover {
+  background: rgba(140, 111, 77, 0.12);
+  border-color: var(--ink-dark);
+}
+
+#go:active,
+#geo:active,
+#reset:active {
+  transform: translateY(1px);
+}
+
+#go:focus-visible,
+#geo:focus-visible,
+#reset:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+body[data-state='loading'] #go,
+body[data-state='loading'] #geo {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Status / Error Message (#msg) */
+#msg {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+#msg:empty {
+  display: none;
+}
+
+body[data-state='error'] #msg {
+  color: var(--accent);
+  background: rgba(143, 29, 29, 0.08);
+  border-left: 3px solid var(--accent);
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+}
+
+/* Result Card (#result) */
+#result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+#rLoc {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-dark);
+}
+
+#rAqi {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+#rEq {
+  margin: 0.15rem 0 0.45rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--accent);
+}
+
+/* State Visibility */
+.hidden {
+  display: none !important;
+}
+
+body[data-state='result'] #form {
+  display: none;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-light-muted);
+  line-height: 1.55;
+  margin-top: 0.15rem;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+footer a {
+  color: var(--link-gold);
+  text-underline-offset: 2px;
+}
+
+footer a:hover,
+footer a:focus-visible {
+  color: #ffffff;
+}
+
+footer a:focus-visible {
+  outline: 2px solid var(--link-gold);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  #box,
+  #box::before,
+  #box::after,
+  #cigars,
+  #loc,
+  #hrs,
+  #dropdown .opt,
+  #go,
+  #geo,
+  #reset {
+    transition: none !important;
+  }
+
+  body[data-state='loading'] #box {
+    animation: none !important;
+  }
+}
