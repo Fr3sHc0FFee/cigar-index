@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cigar Index — your air quality, in cigars</title>
+  <meta name="description" content="Your city's air pollution, counted in cigars.">
+  <meta property="og:title" content="Cigar Index — your air quality, in cigars">
+  <meta property="og:image" content="https://fr3shc0ffee.github.io/cigar-index/og.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-state="idle">
+  <main>
+    <h1>Cigar Index</h1>
+    <p>Your air quality, in cigars.</p>
+
+    <div id="box" aria-hidden="true">
+      <div id="cigars"></div>
+    </div>
+
+    <form id="form" novalidate>
+      <label for="loc">City</label>
+      <input id="loc" type="text" value="New York City" autocomplete="off">
+      <div id="dropdown" class="hidden"></div>
+      <label for="hrs">Hours outside</label>
+      <input id="hrs" type="number" value="24" min="0" max="24" step="any" inputmode="decimal">
+      <button id="go" type="submit">Open the box</button>
+      <button id="geo" type="button">Use my location</button>
+      <div id="msg" role="status"></div>
+    </form>
+
+    <div id="result" class="hidden" tabindex="-1">
+      <p id="rLoc"></p>
+      <p id="rAqi"></p>
+      <p id="rEq"></p>
+      <button id="reset" type="button">Close the box</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>1 cigar = 20 cigarettes here, by tobacco weight, not measured smoke exposure (<a href="https://www.cdc.gov/tobacco/other-tobacco-products/cigars.html">CDC</a>, <a href="https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cigars-fact-sheet">NCI</a>).</p>
+    <p>Inspired by <a href="https://cig-index.vercel.app/">ciggie index</a>. Air data by <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
+  </footer>
+</body>
+</html>
